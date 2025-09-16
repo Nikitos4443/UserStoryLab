@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+      background: #f0f2f5;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 400px;
+    }
+    h1 { text-align: center; margin-bottom: 1rem; }
+    label { display: block; margin-top: 0.5rem; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 0.4rem;
+      margin-top: 0.2rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1rem;
+      gap: 0.5rem;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Create Account</h1>
+  <label for="username">*User Name</label>
+  <input type="text" id="username" placeholder=""
+         title="User Name must be defined with the following rules:
+- the first character must be a letter
+- it can contain letters, numbers, underscore, hyphen
+- the length is between 12(inclusive) to 20(inclusive)">
+
+  <label for="password">*Password</label>
+  <input type="password" id="password" placeholder=""
+         title="Password must be defined with the following rules:
+- password length must be at least 12 characters between 12(inclusive) and 20(inclusive) characters
+- password must contain number, at least one lower case letter
+- at least one upper case letter and at least one special character
+- allowed special characters: !@#$%^&+=">
+
+  <label for="confirmPassword">*Confirm Password</label>
+  <input type="password" id="confirmPassword" placeholder="" title="">
+
+  <div class="buttons">
+    <button id="createAccount" title="Click to Sign Out Up">Sign Up</button>
+    <button id="cancel" title="Click to Cancel">Cancel</button>
+  </div>
+</div>
+
+<script>
+  const username = document.getElementById('username');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+  const createBtn = document.getElementById('createAccount');
+  const cancelBtn = document.getElementById('cancel');
+
+  const existingUsers = ["ExistingUser123"];
+
+  function validateUsername(name) {
+    const regex = /^[A-Za-z][A-Za-z0-9_-]{11,19}$/;
+    if(!name) return { valid: false, msg: "User Name must be defined with the following rules:\n" +
+              "-the first character must be a letter\n" +
+              "-it can contain letters, numbers, underscore, hyphen\n" +
+              "-the length is between 12(inclusive) to 20(inclusive)\n" };
+    if(existingUsers.includes(name)) return { valid: false, msg: "This user is already exists" };
+    if(!regex.test(name)) return { valid: false, msg: "User Name must be defined with the following rules:\n- the first character must be a letter\n- it can contain letters, numbers, underscore, hyphen\n- the length is between 12(inclusive) to 20(inclusive)" };
+    return { valid: true, msg: "User Name is valid" };
+  }
+
+  function validatePassword(pwd) {
+    const regex = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&+=]).{12,20}$/;
+    if(!pwd) return { valid: false, msg: "Please enter the password" };
+    if(!regex.test(pwd)) return { valid: false, msg: "Password must be defined with the following rules:\n- password length must be at least 12 characters between 12(inclusive) and 20(inclusive) characters\n- password must contain number, at least one lower case letter\n- at least one upper case letter and at least one special character\n- allowed special characters: !@#$%^&+=" };
+    return { valid: true, msg: "Password is valid" };
+  }
+
+  createBtn.addEventListener('click', () => {
+    const usernameVal = username.value.trim();
+    const passwordVal = password.value;
+    const confirmVal = confirmPassword.value;
+
+    const userCheck = validateUsername(usernameVal);
+    if(!userCheck.valid) {
+      alert(userCheck.msg);
+      username.title = userCheck.msg;
+      return;
+    } else {
+      username.title = userCheck.msg;
+    }
+
+    const pwdCheck = validatePassword(passwordVal);
+    if(!pwdCheck.valid) {
+      alert(pwdCheck.msg);
+      password.title = pwdCheck.msg;
+      return;
+    } else {
+      password.title = pwdCheck.msg;
+    }
+
+    if(!confirmVal) {
+      alert("Please confirm the password");
+      confirmPassword.title = "Please confirm the password";
+      return;
+    }
+
+    if(passwordVal !== confirmVal) {
+      alert("Passwords do not match");
+      confirmPassword.title = "Passwords do not match";
+      return;
+    }
+
+    existingUsers.push(usernameVal);
+    alert("User account has been created successfully");
+    window.location.href = "../index.html";
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    window.location.href = "../index.html";
+  });
+
+  username.addEventListener('input', () => {
+    const check = validateUsername(username.value.trim());
+    username.title = check.msg;
+  });
+
+  password.addEventListener('input', () => {
+    const check = validatePassword(password.value);
+    password.title = check.msg;
+  });
+</script>
+</body>
+</html>
