@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login to Bug Tracker</title>
+  <style>
+    :root {
+      --color-bg-light: #f8f9fa;
+      --color-text-primary: #333333;
+      --color-btn-primary: #007bff;
+      --color-btn-primary-hover: #0056b3;
+      --color-border: #ced4da;
+      --color-border-focus: #007bff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--color-bg-light);
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 350px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--color-border-focus);
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .checkbox-container input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      background-color: var(--color-btn-primary);
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: var(--color-btn-primary-hover);
+    }
+  </style>
+</head>
+<body>
+<div class="login-container">
+  <h1>Login to Bug Tracker</h1>
+  <form id="loginForm">
+    <label for="username">User Name</label>
+    <input type="text" id="username" name="username" maxlength="10">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" maxlength="10">
+
+    <div class="checkbox-container">
+      <input type="checkbox" id="rememberMe" title="Check to remember the account">
+      <label for="rememberMe">Keep me signed in</label>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" title="Click to Login">Login</button>
+      <button type="button" id="cancelBtn" title="Click to Login Cancel">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const cancelBtn = document.getElementById('cancelBtn');
+
+  const existingUser = { username: 'TestAdmin', password: 'Password1@' };
+
+  window.addEventListener('load', () => {
+    if(localStorage.getItem('rememberMe') === 'true'){
+      document.getElementById('username').value = localStorage.getItem('username') || '';
+      document.getElementById('password').value = localStorage.getItem('password') || '';
+      document.getElementById('rememberMe').checked = true;
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if(!username && !password){
+      alert('Please enter the user name and the password');
+      return;
+    }
+    if(!username){
+      alert('Please enter the user name');
+      return;
+    }
+    if(!password){
+      alert('Please enter the password');
+      return;
+    }
+
+    if(username !== existingUser.username){
+      alert('User does not exist');
+      return;
+    }
+
+    if(password !== existingUser.password){
+      alert('Incorrect password');
+      return;
+    }
+
+    if(document.getElementById('rememberMe').checked){
+      localStorage.setItem('username', username);
+      localStorage.setItem('password', password);
+      localStorage.setItem('rememberMe', true);
+    } else {
+      localStorage.removeItem('username');
+      localStorage.removeItem('password');
+      localStorage.setItem('rememberMe', false);
+    }
+
+    alert('Login successful! Main window opens...');
+    window.location.href = "../index.html";
+    form.reset();
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    alert("Cancelling app");
+    window.location.href = "../index.html";
+  });
+</script>
+</body>
+</html>
